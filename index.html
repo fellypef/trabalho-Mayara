@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Software - Guia Básico</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+        <!-- Botão de alternar tema -->
+        <button id="btn-tema" onclick="alternarTema()">☀️</button>
+    </nav>
+
+    <header>
+        <h1>Aprendendo Teste de Software</h1>
+        
+    </header>
+
+    <main>
+        <div class="secao" id="o-que-e">
+            <h2>1. O que é Teste de Software?</h2>
+            <p>Testar software é usar o programa para procurar falhas (os chamados "bugs"). O principal objetivo é garantir que o sistema faz exatamente aquilo que o cliente pediu e funciona sem travar.</p>
+            <ul>
+                <li><strong>Validação:</strong> O produto resolve o problema do usuário?</li>
+                <li><strong>Verificação:</strong> O produto foi programado sem erros técnicos?</li>
+            </ul>
+        </div>
+
+        <div class="secao" id="importancia">
+            <h2>2. Qual a importância de testar?</h2>
+            <p>Se você não testar, coisas ruins podem acontecer:</p>
+            <ul>
+                <li><strong>Gasta mais dinheiro:</strong> Arrumar um erro quando o aplicativo já foi lançado é muito mais caro do que arrumar logo no começo.</li>
+                <li><strong>Falta de segurança:</strong> Sistemas de bancos ou hospitais não podem errar, senão as consequências são graves.</li>
+                <li><strong>Usuários irritados:</strong> Ninguém quer usar um site que trava toda hora.</li>
+            </ul>
+        </div>
+
+        <div class="secao" id="falhas">
+            <h2>3. Exemplos de Falhas Históricas</h2>
+            <p>Sistemas reais que falharam porque não foram testados direito:</p>
+            <ul>
+                <li><strong>Foguete Ariane 5 (1996):</strong> Explodiu no ar porque o computador tentou guardar um número grande demais em um espaço muito pequeno (erro no código). Prejuízo de milhões.</li>
+                <li><strong>Therac-25 (Anos 80):</strong> Uma máquina de hospital deu doses fatais de radiação em pacientes porque o programa travava se o médico digitasse os botões muito rápido.</li>
+            </ul>
+        </div>
+
+        <div class="secao" id="tipos">
+            <h2>4. Tipos de Teste</h2>
+            <ul>
+                <li><strong>Teste Unitário:</strong> Testa só um pedacinho bem pequeno do código. É feito pelo próprio programador.</li>
+                <li><strong>Teste de Integração:</strong> Testa se duas partes do sistema conseguem "conversar" entre si sem dar erro.</li>
+                <li><strong>Teste de Sistema:</strong> Testa o programa inteiro funcionando do começo ao fim.</li>
+                <li><strong>Teste de Aceitação:</strong> O cliente final testa para dizer se o programa está aprovado para lançamento.</li>
+            </ul>
+        </div>
+
+        <div class="secao" id="quiz">
+            <h2>5. Quiz de Fixação</h2>
+            <p>Marque a resposta certa para cada pergunta abaixo:</p>
+
+            <div id="perguntas">
+                <p><strong>1. Qual o principal objetivo do teste de software?</strong> <span id="resp1"></span></p>
+                <input type="radio" name="p1" value="errado"> Criar o design do site.<br>
+                <input type="radio" name="p1" value="certo"> Procurar falhas e garantir que funciona.<br>
+                <input type="radio" name="p1" value="errado"> Vender computadores.<br>
+                <br>
+
+                <p><strong>2. O que acontece se demorar para achar um erro?</strong> <span id="resp2"></span></p>
+                <input type="radio" name="p2" value="errado"> Fica mais barato consertar.<br>
+                <input type="radio" name="p2" value="errado"> Não muda nada.<br>
+                <input type="radio" name="p2" value="certo"> Fica muito mais caro consertar.<br>
+                <br>
+
+                <p><strong>3. Quem faz o Teste Unitário?</strong> <span id="resp3"></span></p>
+                <input type="radio" name="p3" value="certo"> O programador (desenvolvedor).<br>
+                <input type="radio" name="p3" value="errado"> O cliente final.<br>
+                <input type="radio" name="p3" value="errado"> O gerente de vendas.<br>
+                <br>
+
+                <p><strong>4. Por que o Foguete Ariane 5 explodiu?</strong> <span id="resp4"></span></p>
+                <input type="radio" name="p4" value="errado"> Falha mecânica no motor de propulsão principal.<br>
+                <input type="radio" name="p4" value="errado"> Um ataque hacker aos sistemas de navegação.<br>
+                <input type="radio" name="p4" value="certo"> Um erro de conversão de números na memória (overflow).<br>
+                <br>
+            </div>
+
+            <button onclick="verificarQuiz()">Ver meu Resultado</button>
+
+            <!-- Aqui vai aparecer o resultado -->
+            <p id="resultado-mensagem"></p>
+        </div>
+
+        <div class="secao" id="caca-palavras">
+            <h2>6. Caça-Palavras</h2>
+            <p>Clique nas letras para formar as palavras relacionadas aos estudos. Quando você selecionar as letras exatas de uma palavra, ela ficará verde!</p>
+            
+            <div id="container-caca-palavras">
+                <div id="lista-palavras">
+                    <span id="palavra-TESTE">TESTE</span>
+                    <span id="palavra-FALHA">FALHA</span>
+                    <span id="palavra-BUG">BUG</span>
+                    <span id="palavra-ARIANE">ARIANE</span>
+                    <span id="palavra-QUALIDADE">QUALIDADE</span>
+                </div>
+                <!-- O Javascript vai desenhar o grid aqui dentro -->
+                <div id="grid-caca-palavras"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /* ------------------------------------------------ */
+        /* ------------- TEMA CLARO / ESCURO -------------- */
+        /* ------------------------------------------------ */
+        function alternarTema() {
+            // Pega o corpo do site inteiro
+            const body = document.body;
+            const btnTema = document.getElementById("btn-tema");
+            
+            // Ativa ou desativa a classe 'light-mode'
+            body.classList.toggle("light-mode");
+            
+            // Troca o emoji do botão dependendo do modo ativo
+            if (body.classList.contains("light-mode")) {
+                btnTema.innerText = "🌑"; // Se tá claro, mostra a lua pra escurecer
+            } else {
+                btnTema.innerText = "☀️"; // Se tá escuro, mostra o sol pra clarear
+            }
+        }
+
+        // Função super simples em JavaScript clássico
+        function verificarQuiz() {
+            let pontos = 0;
+
+            // Pega os espaços onde vamos mostrar o aviso de Certo/Errado em cada pergunta
+            let avisoP1 = document.getElementById("resp1");
+            let avisoP2 = document.getElementById("resp2");
+            let avisoP3 = document.getElementById("resp3");
+            let avisoP4 = document.getElementById("resp4");
+
+            // Pega a resposta escolhida na pergunta 1
+            let respostaP1 = document.querySelector('input[name="p1"]:checked');
+            // Se ele escolheu algo E o valor for "certo", ganha 1 ponto e mostra aviso verde
+            if (respostaP1 != null && respostaP1.value == "certo") {
+                pontos = pontos + 1;
+                avisoP1.innerHTML = " - ✅ Acertou!";
+                avisoP1.style.color = "green";
+            } else {
+                avisoP1.innerHTML = " - ❌ Errou! O certo é: Procurar falhas e garantir que funciona.";
+                avisoP1.style.color = "red";
+            }
+
+            let respostaP2 = document.querySelector('input[name="p2"]:checked');
+            if (respostaP2 != null && respostaP2.value == "certo") {
+                pontos = pontos + 1;
+                avisoP2.innerHTML = " - ✅ Acertou!";
+                avisoP2.style.color = "green";
+            } else {
+                avisoP2.innerHTML = " - ❌ Errou! O certo é: Fica muito mais caro consertar.";
+                avisoP2.style.color = "red";
+            }
+
+            let respostaP3 = document.querySelector('input[name="p3"]:checked');
+            if (respostaP3 != null && respostaP3.value == "certo") {
+                pontos = pontos + 1;
+                avisoP3.innerHTML = " - ✅ Acertou!";
+                avisoP3.style.color = "green";
+            } else {
+                avisoP3.innerHTML = " - ❌ Errou! O certo é: O programador (desenvolvedor).";
+                avisoP3.style.color = "red";
+            }
+
+            let respostaP4 = document.querySelector('input[name="p4"]:checked');
+            if (respostaP4 != null && respostaP4.value == "certo") {
+                pontos = pontos + 1;
+                avisoP4.innerHTML = " - ✅ Acertou!";
+                avisoP4.style.color = "green";
+            } else {
+                avisoP4.innerHTML = " - ❌ Errou! O certo é: Um erro de conversão de números na memória.";
+                avisoP4.style.color = "red";
+            }
+
+            // Exibir o resultado na tela
+            let textoResultado = document.getElementById("resultado-mensagem");
+            
+            if (pontos == 4) {
+                textoResultado.innerHTML = "Você acertou " + pontos + " de 4! Nota 10! 🏆";
+                textoResultado.style.color = "green";
+            } else if (pontos >= 2) {
+                textoResultado.innerHTML = "Você acertou " + pontos + " de 4. Foi bem! 👍";
+                textoResultado.style.color = "blue";
+            } else {
+                textoResultado.innerHTML = "Você acertou " + pontos + " de 4. Precisa estudar mais! 📚";
+                textoResultado.style.color = "red";
+            }
+        }
+
+        /* ------------------------------------------------ */
+        /* --------- LÓGICA DO CAÇA-PALAVRAS -------------- */
+        /* ------------------------------------------------ */
+        
+        // Desenhando o tabuleiro (12x12) com as palavras escondidas
+        const gridMatrix = [
+            ['O','Q','U','A','R','I','T','E','S','F','B','Z'],
+            ['A','L','P','M','T','O','G','A','T','U','G','H'],
+            ['K','A','U','B','R','F','A','L','E','M','N','V'],
+            ['D','E','R','T','Y','U','I','O','S','P','X','E'],
+            ['G','H','J','I','K','L','C','A','T','W','Q','D'],
+            ['Z','X','C','V','A','B','N','M','E','T','Y','A'],
+            ['P','O','I','U','Y','N','T','R','E','W','Q','D'],
+            ['L','F','K','J','H','G','E','F','D','S','A','I'],
+            ['M','N','A','G','U','B','V','C','X','Z','O','L'],
+            ['T','E','S','L','P','O','I','U','Y','T','R','A'],
+            ['F','A','L','H','H','W','E','R','T','Y','U','U'],
+            ['B','U','G','M','A','A','S','D','F','G','H','Q']
+        ];
+
+        // Onde cada palavra está no mapa (linha,coluna)
+        const palavrasCaca = [
+            { nome: 'TESTE', coords: ['1,8','2,8','3,8','4,8','5,8'] },
+            { nome: 'FALHA', coords: ['7,1','8,2','9,3','10,4','11,5'] },
+            { nome: 'BUG', coords: ['8,5','8,4','8,3'] },
+            { nome: 'ARIANE', coords: ['2,1','3,2','4,3','5,4','6,5','7,6'] },
+            { nome: 'QUALIDADE', coords: ['11,11','10,11','9,11','8,11','7,11','6,11','5,11','4,11','3,11'] }
+        ];
+
+        let selecionadas = [];
+        let encontradas = [];
+
+        function renderizarCacaPalavras() {
+            const container = document.getElementById('grid-caca-palavras');
+            for(let linha = 0; linha < 12; linha++) {
+                for(let coluna = 0; coluna < 12; coluna++) {
+                    let div = document.createElement('div');
+                    div.className = 'celula';
+                    div.innerText = gridMatrix[linha][coluna];
+                    div.id = 'cel-' + linha + ',' + coluna;
+                    
+                    // Quando clicar na letra, chama a função de selecionar
+                    div.onclick = function() { selecionarCelula(linha + ',' + coluna); };
+                    container.appendChild(div);
+                }
+            }
+        }
+
+        function selecionarCelula(coord) {
+            let celula = document.getElementById('cel-' + coord);
+            
+            // Se já achou essa letra em uma palavra antes, ignora o clique
+            if (celula.classList.contains('encontrada')) return;
+
+            // Se já estava selecionada, tira a marcação. Se não, adiciona.
+            if (selecionadas.includes(coord)) {
+                selecionadas = selecionadas.filter(c => c !== coord);
+                celula.classList.remove('selecionada');
+            } else {
+                selecionadas.push(coord);
+                celula.classList.add('selecionada');
+            }
+            
+            verificarPalavras();
+        }
+
+        function verificarPalavras() {
+            for (let palavra of palavrasCaca) {
+                // Pula se já achou essa palavra
+                if (encontradas.includes(palavra.nome)) continue;
+
+                // Verifica se o usuário selecionou TODAS as letras dessa palavra
+                let achou = palavra.coords.every(c => selecionadas.includes(c));
+                
+                // Só valida se ele selecionou a quantidade exata de letras (sem sobras)
+                if (achou && selecionadas.length === palavra.coords.length) {
+                    
+                    // Pinta as letras de verde
+                    palavra.coords.forEach(c => {
+                        let el = document.getElementById('cel-' + c);
+                        el.classList.remove('selecionada');
+                        el.classList.add('encontrada');
+                    });
+                    
+                    encontradas.push(palavra.nome);
+                    selecionadas = []; // Limpa a seleção atual
+                    
+                    // Risca o nome da palavra na lista
+                    document.getElementById('palavra-' + palavra.nome).style.textDecoration = 'line-through';
+                    document.getElementById('palavra-' + palavra.nome).style.color = 'green';
+                    
+                    // Se sobrou alguma outra letra clicada perdida, limpa ela
+                    document.querySelectorAll('.celula.selecionada').forEach(el => el.classList.remove('selecionada'));
+                }
+            }
+        }
+
+        // Quando a página carregar, desenha o jogo na tela
+        window.onload = function() {
+            renderizarCacaPalavras();
+        };
+    </script>
+</body>
+</html>

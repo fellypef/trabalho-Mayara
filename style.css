@@ -1,0 +1,249 @@
+ /* Variáveis de Cores (Tema Dark Tecnológico por padrão) */
+        :root {
+            --bg-color: #0b1120; /* Fundo bem escuro */
+            --grid-color: rgba(56, 189, 248, 0.05); /* Linhas da grade no fundo */
+            --text-color: #cbd5e1; /* Texto cinza claro */
+            --title-color: #38bdf8; /* Azul neon */
+            --box-bg: #1e293b; /* Fundo das caixas */
+            --box-border: #38bdf8; /* Borda neon */
+            --nav-bg: #020617; /* Topo quase preto */
+            --accent-glow: 0 0 10px rgba(56, 189, 248, 0.3); /* Efeito de brilho */
+            --button-bg: #0ea5e9;
+            --button-hover: #0284c7;
+            --cell-bg: #0f172a;
+            --cell-hover: #334155;
+            --cell-selected: #38bdf8;
+            --cell-found: #22c55e;
+            --text-button: white;
+        }
+
+        /* Variáveis de Cores (Tema Claro ativado pelo botão) */
+        body.light-mode {
+            --bg-color: #f0f4f8;
+            --grid-color: rgba(0, 0, 0, 0.03);
+            --text-color: #333333;
+            --title-color: #2b6cb0;
+            --box-bg: #ffffff;
+            --box-border: #cbd5e1;
+            --nav-bg: #1a365d;
+            --accent-glow: 0 4px 6px rgba(0,0,0,0.05); /* Sombra comum em vez de brilho */
+            --button-bg: #28a745;
+            --button-hover: #218838;
+            --cell-bg: #ffffff;
+            --cell-hover: #e2e8f0;
+            --cell-selected: #63b3ed;
+            --cell-found: #28a745;
+            --text-button: white;
+        }
+
+        /* Estilos básicos da página inteira */
+        body {
+            font-family: 'Courier New', Courier, monospace; /* Fonte com cara de programação */
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px; /* Desenha o grid no fundo */
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.4s, color 0.4s; /* Transição suave de cor */
+        }
+
+        /* Fontes mais legíveis para títulos e textos normais */
+        h1, h2, h3, p, li, a {
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* O menu de navegação no topo da página */
+        nav {
+            background-color: var(--nav-bg);
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 2px solid var(--box-border);
+            box-shadow: var(--accent-glow);
+            transition: 0.4s;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--title-color);
+            text-shadow: var(--accent-glow);
+        }
+
+        /* O botão de trocar o tema (Sol/Lua) */
+        #btn-tema {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--box-border);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-left: 20px;
+            transition: 0.3s;
+            box-shadow: var(--accent-glow);
+        }
+
+        #btn-tema:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* O cabeçalho grandão (Título do site) */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+            color: var(--title-color);
+            text-shadow: var(--accent-glow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        /* A caixa principal */
+        main {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Cada "caixinha" de assunto */
+        .secao {
+            background-color: var(--box-bg);
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--box-border);
+            box-shadow: var(--accent-glow);
+            transition: 0.4s;
+        }
+
+        .secao h2 {
+            color: var(--title-color);
+            border-bottom: 1px dashed var(--box-border);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        ul { margin-bottom: 0; }
+        ul li { margin-bottom: 10px; }
+
+        /* Estilo especial para as perguntas do Quiz */
+        #perguntas p {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 12px;
+            border-left: 4px solid var(--title-color);
+            margin-top: 25px;
+            font-size: 17px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Estilo dos botões principais da página (Quiz, etc) */
+        button:not(#btn-tema) {
+            background-color: var(--button-bg);
+            color: var(--text-button);
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 24px;
+            border: 1px solid var(--box-border);
+            border-radius: 5px;
+            cursor: pointer;
+            display: block; 
+            margin: 30px auto 10px;
+            box-shadow: var(--accent-glow);
+            transition: 0.2s;
+            text-transform: uppercase;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        button:not(#btn-tema):hover {
+            background-color: var(--button-hover);
+            transform: scale(1.05);
+        }
+
+        /* Onde aparece a nota */
+        #resultado-mensagem {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        /* Estilos do Caça-Palavras */
+        #container-caca-palavras {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #grid-caca-palavras {
+            display: grid;
+            grid-template-columns: repeat(12, 35px);
+            grid-template-rows: repeat(12, 35px);
+            gap: 2px;
+            margin-top: 15px;
+            background-color: var(--box-border);
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: var(--accent-glow);
+        }
+        .celula {
+            background-color: var(--cell-bg);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 4px;
+            transition: 0.2s;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .celula:hover {
+            background-color: var(--cell-hover);
+        }
+        .celula.selecionada {
+            background-color: var(--cell-selected);
+            color: white;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+        }
+        .celula.encontrada {
+            background-color: var(--cell-found);
+            color: white;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+        }
+        #lista-palavras {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--title-color);
+        }
+    
